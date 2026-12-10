@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en" class="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>SubTrack // SaaS License & Subscription Manager</title>
+
+        <!-- Tailwind CSS -->
+        <script src="https://cdn.tailwindcss.com"></script>
+
+        <!-- Phosphor Icons for crisp UI icons -->
+        <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    </head>
+
+    <body>
+        <div id="toast-container">
+            
+        </div>
+        <!-- <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+            <div id="delete-modal" class="fixed inset-0 hidden bg-black/10 z-10 backdrop-blur-md flex items-center justify-center">
+                <div class="delete-modal-container bg-white min-w-[50vw] rounded-2xl p-4 flex flex-col gap-4 text-center">
+                    <h2 class="text-2xl font-medium">Delete Subscription</h2>
+                    <p>Are You sure want to remove <span id="delete-target-name"></span> ? This action cannot be undone.</p>
+                    <div class="flex items-center justify-center gap-4">
+                        <button id="cancel-modal" class="px-4 py-2.5 rounded-xl bg-slate-800 text-white text-sm">Cancel</button>
+                        <button id="delete-modal" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-sm">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            <header class="flex justify-between gap-2 flex-wrap border-b border-gray-200 pb-8">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-sky-100 text-sky-600 flex items-center justify-center rounded-xl">
+                        <i class="ph ph-key text-2xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-medium">SubTrack</h1>
+                </div>
+                <div class="flex items-center gap-4 flex-wrap">
+                    <div class="flex items-center gap-4 p-4 rounded-xl border border-gray-200">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-orange-500 bg-orange-100 text-orange-700">
+                            <i class="ph ph-stack"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <h2 class="leading-0 text-sm font-medium text-black/60">Total License</h2>
+                            <span class="leading-0 font-bold">3</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 rounded-xl border border-gray-200">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-orange-500 bg-orange-100 text-orange-700">
+                            <i class="ph ph-stack"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <h2 class="leading-0 text-sm font-medium text-black/60">Active Status</h2>
+                            <span class="leading-0 font-bold">1</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 rounded-xl border border-gray-200">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-orange-500 bg-orange-100 text-orange-700">
+                            <i class="ph ph-stack"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <h2 class="leading-0 text-sm font-medium text-black/60">Monthly Spend</h2>
+                            <div class="flex items-center gap-1">
+                                <span class="leading-0 font-medium">45.00 USD</span>
+                                <span class="leading-0 font-medium">+</span>
+                                <span class="leading-0 font-medium">100 EGP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <section class="bg-white border border-black/10 rounded-xl p-4">
+                <div class="section-header flex items-center gap-4 border-b border-black/10 pb-6 mb-6">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-blue-500 bg-blue-100 text-blue-700">
+                        <i class="ph ph-plus-circle"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-medium">Add New Subscription</h2>
+                        <p class="text-gray-500 text-xs">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                    </div>
+                </div>
+                <form class="form-control grid md:grid-cols-2 grid-cols-1 gmd:gap-6 gap-4">
+                    <div class="form-input-group">
+                        <label for="" class="uppercase font-medium text-xs flex items-center justify-between">
+                            <span>Service/ Tool name <span class="text-red-500">*</span></span>
+                            <span class="text-gray-400">3-30 chars</span>
+                        </label>
+                        <input id="serviceName" name="serviceName" type="text" class="w-full text-sm h-10 rounded-xl px-4 mt-1 outline-0 border border-black/10" placeholder="Figma Organization" />
+                        <p id="error-serviceName" class="text-xs text-rose-400 hidden flex items-center gap-1">
+                            <i class="ph ph-warning-circle"></i>
+                            <span>Use 3 - 30 Letters, number , spaces ..</span>
+                        </p>
+                    </div>
+                    <div class="form-input-group">
+                        <label for="" class="uppercase font-medium text-xs flex items-center justify-between">
+                            <span>lincense Key <span class="text-red-500">*</span></span>
+                            <button type="button" class="geberate-key-btn flex items-center gap-1 text-sky-800 capitalize">
+                                <i class="ph ph-plus"></i>
+                                <span>generate sample key</span>
+                            </button>
+                        </label>
+                        <input id="licenseKey" name="licenseKey" type="text" class="w-full text-sm h-10 rounded-xl px-4 mt-1 outline-0 border border-black/10" placeholder="ABCD-1234-EFG3" />
+                        <p id="error-licenseKey" class="text-xs text-rose-400 hidden flex items-center gap-1">
+                            <i class="ph ph-warning-circle"></i>
+                            <span>Format must match XXXX-XXXX-XXXX</span>
+                        </p>
+                    </div>
+                    <div class="form-input-group">
+                        <label for="" class="uppercase font-medium text-xs flex items-center justify-between">
+                            <span>account email <span class="text-red-500">*</span></span>
+                        </label>
+                        <input id="accountEmail" name="accountEmail" type="email" class="w-full text-sm h-10 rounded-xl px-4 mt-1 outline-0 border border-black/10" placeholder="admin@company.org" />
+                        <p id="error-accountEmail" class="text-xs text-rose-400 hidden flex items-center gap-1">
+                            <i class="ph ph-warning-circle"></i>
+                            <span>Enter a vaild email address </span>
+                        </p>
+                    </div>
+                    <div class="form-input-group">
+                        <label for="" class="uppercase font-medium text-xs flex items-center justify-between">
+                            <span>dashboard url <span class="text-red-500">*</span></span>
+                        </label>
+                        <input id="dashboardUrl" name="dashboardUrl" type="text" class="w-full text-sm h-10 rounded-xl px-4 mt-1 outline-0 border border-black/10" placeholder="https://figam.com/file" />
+                        <p id="error-dashboardUrl" class="text-xs text-rose-400 hidden flex items-center gap-1">
+                            <i class="ph ph-warning-circle"></i>
+                            <span>Must start with http:// and cotain a valid domain </span>
+                        </p>
+                    </div>
+                    <div class="form-input-group">
+                        <label for="" class="uppercase font-medium text-xs hidden flex items-center justify-between">
+                            <span>monthly cost <span class="text-red-500">*</span></span>
+                        </label>
+                        <div class="flex flex-col">
+                            <div class="flex items-center gap-2">
+                                <input name="monthlyCost" id="monthlyCost" type="text"
+                                    class="w-full text-sm h-10 rounded-xl px-4 mt-1 outline-0 border border-black/10" placeholder="45.00" />
+                                <select name="currency" id="currency"
+                                    class="text-sm w-[30%] h-10 rounded-xl px-4 mt-1 outline-0 border border-black/10">
+                                    <option value="USD">USD</option>
+                                    <option value="EGP">EGP</option>
+                                </select>
+                            </div>
+                            <p id="error-monthlyCost" class="text-xs text-rose-400 hidden flex items-center gap-1">
+                                <i class="ph ph-warning-circle"></i>
+                                <span>Enter a vaild amount (19 or 19.5)</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="form-input-group flex items-center gap-4">
+                        <div class="w-full">
+                            <label for="" class="uppercase font-medium text-xs flex items-center justify-between">
+                                <span>Renewal Date <span class="text-red-500">*</span></span>
+                            </label>
+                            <input id="renewalDate" name="renewalDate" type="date" class="text-sm w-full h-10 rounded-xl px-4 mt-1 outline-0 border border-black/10">
+                            <p id="error-renewalDate" class="text-xs text-rose-400 hidden flex items-center gap-1">
+                                <i class="ph ph-warning-circle"></i>
+                                <span>Select a valid date.</span>
+                            </p>
+                        </div>
+                        <div class="w-full">
+                            <label for="" class="uppercase font-medium text-xs flex items-center justify-between">
+                                <span>Status </span>
+                            </label>
+                            <select name="status" id="status" class="text-sm w-full h-10 rounded-xl px-4 mt-1 outline-0 border border-black/10">
+                                <option value="active">Active</option>
+                                <option value="expiring soon">Expiring soon</option>
+                                <option value="cancelled">cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="my-4 h-px bg-black/10 col-span-full"></div>
+                    <div class="form-buttons-group col-span-full flex items-center justify-end">
+                        <button class="bg-sky-700 text-white text-sm px-4 py-2 rounded-xl flex items-center gap-2">
+                            <i class="ph ph-plus-circle"></i>
+                            <span>Add Subscription</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+            <section class="table-container rounded-xl border border-black/10 py-4">
+                <div class="table-container-header flex items-center gap-2 flex-wrap justify-between px-4">
+                    <div class="flex items-center gap-2">
+                        <div class="search-input relative h-8">
+                            <i class="ph ph-magnifying-glass text-gray-400 absolute top-1/2 -translate-y-1/2 left-2"></i>
+                            <input type="text" name="search_subscription" id="search_subscription" placeholder="search by service , lincense key or email" class="w-full text-sm h-full rounded-xl px-6  outline-0 border border-black/10">
+                        </div>
+                        <select name="status_subscription" id="status_subscription" class="text-sm w-full h-8 rounded-xl px-4 outline-0 border border-black/10">
+                            <option value="all">all</option>
+                            <option value="active">Active</option>
+                            <option value="expiring soon">Expiring soon</option>
+                            <option value="cancelled">cancelled</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-gray-400 text-xs font-medium">Record Item/s (3) </span>
+                        <div class="table-buttons">
+                            <button class="bg-gray-100 text-black text-sm p-2 rounded-xl flex items-center gap-2">
+                                <i class="ph ph-arrow-counter-clockwise"></i>
+                                <span>Resest Filter</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <table class="w-full text-left border-collapse mt-4">
+                    <thead>
+                        <tr class="border-b border-black/10 text-sm uppercase font-medium tracking-wide bg-gray-100">
+                            <th class="py-3.5 px-5">Service & Dashboard</th>
+                            <th class="py-3.5 px-5">License key</th>
+                            <th class="py-3.5 px-5">account email</th>
+                            <th class="py-3.5 px-5">monthly cost</th>
+                            <th class="py-3.5 px-5">Renweal date</th>
+                            <th class="py-3.5 px-5">status</th>
+                            <th class="py-3.5 px-5">actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subscription-tbody" class="divie-y divide-black/10">
+                       
+
+                    </tbody>
+                </table>
+            </section>
+        </main> -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Delete Modal -->
+    <div id="delete-modal" class="fixed inset-0 hidden bg-black/10 z-10 backdrop-blur-md flex items-center justify-center">
+        <div class="delete-modal-container bg-white min-w-[50vw] rounded-2xl p-4 flex flex-col gap-4 text-center">
+
+            <h2 class="text-2xl font-medium">Delete Subscription</h2>
+
+            <p>
+                Are You sure want to remove
+                <span id="delete-target-name"></span> ?
+                This action cannot be undone.
+            </p>
+
+            <div class="flex items-center justify-center gap-4">
+
+                <button id="cancel-modal" type="button"
+                    class="px-4 py-2.5 rounded-xl bg-slate-800 text-white text-sm">
+                    Cancel
+                </button>
+
+                <button id="confirm-delete" type="button"
+                    class="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-sm">
+                    Delete
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Header & Statistics -->
+    <header class="flex justify-between gap-2 flex-wrap border-b border-gray-200 pb-8">
+
+        <div class="flex items-center gap-2">
+
+            <div class="w-10 h-10 bg-sky-100 text-sky-600 flex items-center justify-center rounded-xl">
+                <i class="ph ph-key text-2xl"></i>
+            </div>
+
+            <h1 class="text-2xl font-medium">SubTrack</h1>
+
+        </div>
+
+        <!-- Render Statistics -->
+        <div id="subscription-statistics"
+            class="flex items-center gap-4 flex-wrap">
+
+        </div>
+
+    </header>
+
+
+    <!-- Add New Subscription -->
+    <section class="bg-white border border-black/10 rounded-xl p-4">
+
+        <div class="section-header flex items-center gap-4 border-b border-black/10 pb-6 mb-6">
+
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-blue-500 bg-blue-100 text-blue-700">
+                <i class="ph ph-plus-circle"></i>
+            </div>
+
+            <div>
+                <h2 class="text-2xl font-medium">Add New Subscription</h2>
+                <p class="text-gray-500 text-xs">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                </p>
+            </div>
+
+        </div>
+
+
+        <form class="form-control grid md:grid-cols-2 grid-cols-1 gmd:gap-6 gap-4">
+
+            <!-- Service Name -->
+            <div class="form-input-group">
+
+                <label class="uppercase font-medium text-xs flex items-center justify-between">
+                    <span>Service/ Tool name <span class="text-red-500">*</span></span>
+                    <span class="text-gray-400">3-30 chars</span>
+                </label>
+
+                <input id="serviceName" name="serviceName" type="text"
+                    class="w-full text-sm h-10 rounded-xl px-4 mt-1 outline-0 border border-black/10"
+                    placeholder="Figma Organization" />
+
+                <p id="error-serviceName" class="text-xs text-rose-400 hidden flex items-center gap-1">
+                    <i class="ph ph-warning-circle"></i>
+                    <span>Use 3 - 30 Letters, number , spaces ..</span>
+                </p>
+
+            </div>
+
+
+            <!-- License Key -->
+            <div class="form-input-group">
+
+                <label class="uppercase font-medium text-xs flex items-center justify-between">
+
+                    <span>lincense Key <span class="text-red-500">*</span></span>
+
+                    <button type="button"
+                        class="geberate-key-btn flex items-center gap-1 text-sky-800 capitalize">
+
+                        <i class="ph ph-plus"></i>
+                        <span>generate sample key</span>
+
+                    </button>
+
+                </label>
+
+                <input id="licenseKey" name="licenseKey" type="text"
+                    class="w-full text-sm h-10 rounded-xl px-4 mt-1 outline-0 border border-black/10"
+                    placeholder="ABCD-1234-EFG3" />
+
+                <p id="error-licenseKey" class="text-xs text-rose-400 hidden flex items-center gap-1">
+                    <i class="ph ph-warning-circle"></i>
+                    <span>Format must match XXXX-XXXX-XXXX</span>
+                </p>
+
+            </div>
+
+
+            <!-- Account Email -->
+            <div class="form-input-group">
+
+                <label class="uppercase font-medium text-xs flex items-center justify-between">
+                    <span>account email <span class="text-red-500">*</span></span>
+                </label>
+
+                <input id="accountEmail" name="accountEmail" type="email"
+                    class="w-full text-sm h-10 rounded-xl px-4 mt-1 outline-0 border border-black/10"
+                    placeholder="admin@company.org" />
+
+                <p id="error-accountEmail" class="text-xs text-rose-400 hidden flex items-center gap-1">
+                    <i class="ph ph-warning-circle"></i>
+                    <span>Enter a vaild email address</span>
+                </p>
+
+            </div>
+
+
+            <!-- Dashboard URL -->
+            <div class="form-input-group">
+
+                <label class="uppercase font-medium text-xs flex items-center justify-between">
+                    <span>dashboard url <span class="text-red-500">*</span></span>
+                </label>
+
+                <input id="dashboardUrl" name="dashboardUrl" type="text"
+                    class="w-full text-sm h-10 rounded-xl px-4 mt-1 outline-0 border border-black/10"
+                    placeholder="https://figam.com/file" />
+
+                <p id="error-dashboardUrl" class="text-xs text-rose-400 hidden flex items-center gap-1">
+                    <i class="ph ph-warning-circle"></i>
+                    <span>Must start with http:// and contain a valid domain</span>
+                </p>
+
+            </div>
+
+
+            <!-- Monthly Cost -->
+            <div class="form-input-group">
+
+                <label class="uppercase font-medium text-xs flex items-center justify-between">
+                    <span>monthly cost <span class="text-red-500">*</span></span>
+                </label>
+
+                <div class="flex flex-col">
+
+                    <div class="flex items-center gap-2">
+
+                        <input name="monthlyCost" id="monthlyCost" type="text"
+                            class="w-full text-sm h-10 rounded-xl px-4 mt-1 outline-0 border border-black/10"
+                            placeholder="45.00" />
+
+                        <select name="currency" id="currency"
+                            class="text-sm w-[30%] h-10 rounded-xl px-4 mt-1 outline-0 border border-black/10">
+
+                            <option value="USD">USD</option>
+                            <option value="EGP">EGP</option>
+
+                        </select>
+
+                    </div>
+
+                    <p id="error-monthlyCost" class="text-xs text-rose-400 hidden flex items-center gap-1">
+                        <i class="ph ph-warning-circle"></i>
+                        <span>Enter a vaild amount (19 or 19.5)</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Renewal Date & Status -->
+            <div class="form-input-group flex items-center gap-4">
+
+                <div class="w-full">
+
+                    <label class="uppercase font-medium text-xs flex items-center justify-between">
+                        <span>Renewal Date <span class="text-red-500">*</span></span>
+                    </label>
+
+                    <input id="renewalDate" name="renewalDate" type="date"
+                        class="text-sm w-full h-10 rounded-xl px-4 mt-1 outline-0 border border-black/10">
+
+                    <p id="error-renewalDate" class="text-xs text-rose-400 hidden flex items-center gap-1">
+                        <i class="ph ph-warning-circle"></i>
+                        <span>Select a valid date.</span>
+                    </p>
+
+                </div>
+
+
+                <div class="w-full">
+
+                    <label class="uppercase font-medium text-xs flex items-center justify-between">
+                        <span>Status</span>
+                    </label>
+
+                    <select name="status" id="status"
+                        class="text-sm w-full h-10 rounded-xl px-4 mt-1 outline-0 border border-black/10">
+
+                        <option value="active">Active</option>
+                        <option value="expiring soon">Expiring soon</option>
+                        <option value="cancelled">cancelled</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="my-4 h-px bg-black/10 col-span-full"></div>
+
+
+            <!-- Form Buttons -->
+            <div class="form-buttons-group col-span-full flex items-center justify-end">
+
+                <button type="submit"
+                    class="bg-sky-700 text-white text-sm px-4 py-2 rounded-xl flex items-center gap-2">
+
+                    <i class="ph ph-plus-circle"></i>
+                    <span>Add Subscription</span>
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- Subscriptions Table -->
+    <section class="table-container rounded-xl border border-black/10 py-4">
+
+        <div class="table-container-header flex items-center gap-2 flex-wrap justify-between px-4">
+
+            <!-- Search & Filter -->
+            <div class="flex items-center gap-2">
+
+                <div class="search-input relative h-8">
+
+                    <i class="ph ph-magnifying-glass text-gray-400 absolute top-1/2 -translate-y-1/2 left-2"></i>
+
+                    <input type="text"
+                        name="search_subscription"
+                        id="search_subscription"
+                        placeholder="search by service , lincense key or email"
+                        class="w-full text-sm h-full rounded-xl px-6 outline-0 border border-black/10">
+
+                </div>
+
+
+                <select name="status_subscription"
+                    id="status_subscription"
+                    class="text-sm w-full h-8 rounded-xl px-4 outline-0 border border-black/10">
+
+                    <option value="all">all</option>
+                    <option value="active">Active</option>
+                    <option value="expiring soon">Expiring soon</option>
+                    <option value="cancelled">cancelled</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Reset Filter & Items Length -->
+            <div class="flex items-center gap-3">
+
+                <span id="items-length" class="text-gray-400 text-xs font-medium">
+                    Showing 0 items
+                </span>
+
+                <div class="table-buttons">
+
+                    <button id="reset-filter" type="button"
+                        class="bg-gray-100 text-black text-sm p-2 rounded-xl flex items-center gap-2">
+
+                        <i class="ph ph-arrow-counter-clockwise"></i>
+                        <span>Reset Filter</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-left border-collapse mt-4">
+
+                <thead>
+
+                    <tr class="border-b border-black/10 text-sm uppercase font-medium tracking-wide bg-gray-100">
+
+                        <th class="py-3.5 px-5">Service & Dashboard</th>
+                        <th class="py-3.5 px-5">License key</th>
+                        <th class="py-3.5 px-5">account email</th>
+                        <th class="py-3.5 px-5">monthly cost</th>
+                        <th class="py-3.5 px-5">Renweal date</th>
+                        <th class="py-3.5 px-5">status</th>
+                        <th class="py-3.5 px-5">actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="subscription-tbody" class="divide-y divide-black/10">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- Toast Notification -->
+<div id="toast-container"></div>
+
+<!-- JavaScript -->
+<script src="index.js" defer></script>
+        <script src="./index.js"></script>
+    </body>
+</html>
